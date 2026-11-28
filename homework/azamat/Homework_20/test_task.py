@@ -20,6 +20,7 @@ def setUp():
     # Удаляем сразу, чтобы не мусорить
     requests.delete(f'http://objapi.course.qa-practice.com/object/{post_id}')
 
+
 @pytest.fixture(scope='session')
 def start_stop():
     print("Start test")

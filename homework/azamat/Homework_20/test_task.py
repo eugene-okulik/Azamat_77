@@ -27,6 +27,7 @@ def print_start_stop():
     yield
     print("after print")
 
+
 @pytest.fixture(scope='session')
 def start_stop():
     print("Start test")

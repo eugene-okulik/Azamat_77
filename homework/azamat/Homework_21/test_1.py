@@ -66,3 +66,4 @@ def test_post_a_posts(start_stop, name):
     assert response.json()['name'] == name
     post_id = response.json()['id']
     requests.delete(f'http://objapi.course.qa-practice.com/object/{post_id}')
+asd

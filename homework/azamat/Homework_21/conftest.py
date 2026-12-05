@@ -4,7 +4,7 @@ import requests
 
 @pytest.fixture()
 # Предусловия, создание объекта и сохранием АЙДИ
-def precondition():
+def new_object():
     body = {
         "data": {
             "color": 'white',

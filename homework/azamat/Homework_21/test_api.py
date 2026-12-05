@@ -82,3 +82,4 @@ def test_object_creation(start_stop, name, print_start_stop):
     assert response.json()['name'] == name
     post_id = response.json()['id']
     requests.delete(f'http://objapi.course.qa-practice.com/object/{post_id}')
+

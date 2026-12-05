@@ -33,7 +33,6 @@ def test_change_object_put(new_object, start_stop, print_start_stop):
     assert response.json()['name'] == "Test_77", 'Имя не изменен'
 
 
-
 @pytest.mark.smoke
 @allure.feature('object')
 @allure.story('Updating object')

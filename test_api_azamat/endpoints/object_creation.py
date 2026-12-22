@@ -1,7 +1,6 @@
 import requests
 import allure
 import pytest
-
 from endpoints.endpoint import Endpoint
 
 
@@ -10,8 +9,6 @@ from endpoints.endpoint import Endpoint
 @allure.step("Create_object")
 class CreateObject(Endpoint):
     post_id: None
-
-
     @allure.step("Create_object")
     def new_object(self, body):
         self.response = requests.post(
@@ -22,6 +19,3 @@ class CreateObject(Endpoint):
         self.json = self.response.json()
         self.post_id = self.json['id']
         return self.response
-
-
-

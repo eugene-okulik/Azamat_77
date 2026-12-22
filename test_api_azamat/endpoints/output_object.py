@@ -4,6 +4,7 @@ import pytest
 
 from endpoints.endpoint import Endpoint
 
+
 class OutputObject(Endpoint):
 
     @pytest.mark.smoke

@@ -18,6 +18,7 @@ def test_object_creation(create_endpoint, name):
     post_id = create_endpoint.json['id']
     requests.delete(f'{create_endpoint.url}/{post_id}')
 
+
 def test_update_endpoint(update_endpoint, post_id):
     body = json.dumps({
         "data": {"color": 'green', "size": 'BUGG'}
@@ -26,6 +27,7 @@ def test_update_endpoint(update_endpoint, post_id):
     update_endpoint.check_response_status_code(200)
     update_endpoint.check_response_size('BUGG')
     requests.delete(f'{update_endpoint.url}/{post_id}')
+
 
 def test_all_update_endpoint(update_all_endpoint, post_id):
     body = json.dumps({
@@ -41,4 +43,3 @@ def test_all_update_endpoint(update_all_endpoint, post_id):
 def test_object_output(output_endpoint):
     output_endpoint.object_output()
     output_endpoint.check_response_status_code(200)
-

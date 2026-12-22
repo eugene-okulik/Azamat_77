@@ -2,17 +2,17 @@ import requests
 import allure
 import pytest
 
+from endpoints.endpoint import Endpoint
+
 
 @pytest.mark.smoke
 @pytest.mark.critical
 @allure.step("Create_object")
-class CreateObject:
-    url = "http://objapi.course.qa-practice.com/object"
-    response = None
-    json = None
-    headers = {'Content-Type': 'application/json'}
+class CreateObject(Endpoint):
+    post_id: None
 
 
+    @allure.step("Create_object")
     def new_object(self, body):
         self.response = requests.post(
             self.url,
@@ -20,14 +20,8 @@ class CreateObject:
             headers = self.headers
         )
         self.json = self.response.json()
+        self.post_id = self.json['id']
         return self.response
 
-    def check_response_status_code(self, status_code):
-        assert self.response.status_code == status_code
-
-    def check_response_name(self, name):
-        assert self.response.json()['name'] == name
-
-class TestObject(CreateObject):
 
 

@@ -20,7 +20,7 @@ def test_desired_object(new_object, start_stop, print_start_stop):
 # Изменение данных
 def test_change_object_put(new_object, start_stop, print_start_stop):
     body = json.dumps({
-        "data": {"color": 'white', "size": 'BUG'},
+        "data": {"color": 'white', "size": 'BUD'},
         "name": 'Test_77'
     })
     headers = {'Content-Type': 'application/json'}
@@ -30,7 +30,7 @@ def test_change_object_put(new_object, start_stop, print_start_stop):
         headers=headers
     ))
     assert response.status_code == 200
-    assert response.json()['name'] == "Test_77", 'Имя не изменен'
+    assert response.json()['size'] == "BUD", 'Имя не изменен'
 
 
 @pytest.mark.smoke
